@@ -12,6 +12,7 @@
 <p align="center">
   <img src="https://img.shields.io/github/v/release/aster-browser/aster-releases?label=version&color=9275f5" alt="Latest version">
   <img src="https://img.shields.io/badge/platform-Windows%2011-45bfff" alt="Windows 11">
+  <img src="https://img.shields.io/badge/built%20with-Rust-dea584?logo=rust&logoColor=white" alt="Built with Rust">
   <img src="https://img.shields.io/badge/status-private%20beta-e8b25c" alt="Private beta">
 </p>
 
@@ -29,6 +30,7 @@ Browsers have become places where someone else is always in the room: an assista
 - 🔒 **Your assistant sees only what you write to it.** ALIA has no access to your pages, tabs, history or passwords. It is not a setting: there is no path between them.
 - 🔑 **Your AI, your key.** Connect a provider with your own key, or a model running on your own computer. Keys are kept in Windows Credential Manager, never in a file.
 - 📭 **No statistics, no crash reports, no account.** ASTER sends its author nothing about you.
+- 🦀 **Written in Rust.** Tabs, windows, settings, updates and security rules are our own code, in a language designed to rule out whole families of memory bugs. [More below](#under-the-hood).
 - 🪶 **About 11 MB.** ASTER uses the web engine that Windows 11 already keeps up to date, so there is nothing heavy to install.
 - ✨ **Nothing to sell on your New Tab.** A search box, a quiet sky, and your own picture if you prefer.
 
@@ -50,10 +52,30 @@ Browsers have become places where someone else is always in the room: an assista
   <img src="images/settings-light.png" alt="ASTER's settings in the light theme">
 </p>
 
-## In progress
+## What is coming
 
-- 🛡️ **Built-in ad blocker** (being built now). ASTER's own, with public filter lists, an on/off switch and exceptions per site.
+These are plans, not promises: the order can change with what testers tell us, and we give no dates.
+
+**Now**
+
+- 🛡️ **Built-in ad blocker** (being tested). ASTER's own, with public filter lists, an on/off switch and exceptions per site.
 - 🔐 **"Continue with Google" and other sign-ins that use a small window.** They may fail today.
+- 🐞 **Whatever our beta testers find.** Their problems come before new features.
+
+**Next**
+
+- 📥 **Downloads**, with a question before anything is saved.
+- 🎥 **Camera, microphone, location and notifications**, asked site by site. Refused until you say yes.
+- 🔗 **Links that open another program** (mail, Zoom, Teams), with a question that names the program.
+- 🗂️ **Your tabs back** when you start ASTER again.
+- 🔎 **ASTER's own find in page, zoom and print.**
+
+**Later**
+
+- 🗝️ **Saved passwords**, in a vault kept apart from web pages.
+- 🕶️ **Private windows and separate profiles.**
+- ✍️ **A signed installer**, so that Windows knows who made ASTER.
+- ♿ **A full accessibility review**: screen reader, contrast, high contrast mode.
 
 ## Not there yet
 
@@ -67,6 +89,27 @@ We would rather tell you now than let you find out:
 - Extensions are experimental and very limited. There is no store.
 - The interface is in English only.
 - ASTER is not yet signed with a Windows certificate, so Windows shows a warning the first time.
+
+## Under the hood
+
+ASTER is not a browser extension or a theme on top of another browser. It is a Windows program of its own, written from scratch around the web engine already in Windows.
+
+| | |
+|---|---|
+| **Rust** | About 29,000 lines, tests included: tabs, windows, addresses, bookmarks, history, ALIA, updates and the rules that decide what a page may do. |
+| **TypeScript** | About 5,000 lines for the interface, with no framework. |
+| **[Tauri 2](https://tauri.app/)** | The Rust toolkit that hosts the interface. |
+| **[WebView2](https://developer.microsoft.com/microsoft-edge/webview2/)** | Microsoft's Chromium engine, which displays the pages. Windows keeps it up to date. It is not written in Rust, and it is not ours. |
+
+**How it is put together**
+
+- **Two separate worlds.** The interface and the web pages run in different browser processes, with different data folders. A page has no channel to the interface, to ALIA or to your keys.
+- **A closed list.** The interface can ask the Rust side for a fixed set of commands and nothing else. A test fails if that list changes by accident.
+- **Refused by default.** Permissions, unknown links and pages with an invalid certificate are stopped by rules written in Rust, not by a setting in a page.
+- **Checked before it starts.** ASTER looks for settings on the computer that would weaken the web engine, such as remote control of the browser. It ignores them, or refuses to start its web engine.
+- **Tested for real.** Beyond several hundred automatic tests, we drive the real web engine: crashes, redirections, bad certificates, full screen, tabs moved between windows.
+
+Rust does not make a program invulnerable, and calling Windows still takes code that Rust cannot check for us. It removes many mistakes, not all of them.
 
 ## How does it compare?
 
