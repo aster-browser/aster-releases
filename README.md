@@ -10,10 +10,15 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/aster-browser/aster-releases/releases/latest/download/ASTER.zip"><img src="https://img.shields.io/badge/Download%20ASTER-for%20Windows%2011-9275f5?style=for-the-badge" height="46" alt="Download ASTER for Windows 11"></a><br>
+  <a href="#install-aster">How to install it, step by step</a>
+</p>
+
+<p align="center">
   <img src="https://img.shields.io/github/v/release/aster-browser/aster-releases?label=version&color=9275f5" alt="Latest version">
   <img src="https://img.shields.io/badge/platform-Windows%2011-45bfff" alt="Windows 11">
   <img src="https://img.shields.io/badge/built%20with-Rust-dea584?logo=rust&logoColor=white" alt="Built with Rust">
-  <img src="https://img.shields.io/badge/status-private%20beta-e8b25c" alt="Private beta">
+  <img src="https://img.shields.io/badge/status-early%20beta-e8b25c" alt="Early beta">
 </p>
 
 <p align="center">
@@ -21,7 +26,40 @@
 </p>
 
 > [!NOTE]
-> ASTER is in **private beta**. Testing is by invitation for now, and things will break. Keep your usual browser for banking, health, work and any account that matters.
+> ASTER is an **early beta**. Everyone can try it, and things will break. Keep your usual browser for banking, health, work and any account that matters.
+
+## Install ASTER
+
+You do not need to know GitHub, and there is nothing to set up.
+
+1. **[Click here to download ASTER](https://github.com/aster-browser/aster-releases/releases/latest/download/ASTER.zip)** (about 4 MB). The file `ASTER.zip` goes to your *Downloads* folder.
+2. **Right-click `ASTER.zip`**, choose **Extract All…**, then pick a folder you will keep, such as *Documents*.
+3. **Open the `ASTER` folder** and double-click **`aster`** (or `aster.exe`). That is all.
+
+<details>
+<summary><b>Windows says "Windows protected your PC". Is that normal?</b></summary>
+<br>
+
+Yes, for now. ASTER is not signed with a paid certificate yet, so Windows cannot tell who made it. If you downloaded ASTER from this page and choose to trust it, click **More info**, then **Run anyway**.
+
+If there is no such button, or if Windows mentions *Smart App Control*, ASTER cannot run on that computer yet. Please do not turn off any Windows protection for it.
+</details>
+
+<details>
+<summary><b>How do I update it? How do I remove it?</b></summary>
+<br>
+
+**Updates** are automatic: ASTER checks at most once a day and installs a new version when you close it.
+
+**To remove it**, close ASTER and delete its folder. Your bookmarks and settings are in `%LOCALAPPDATA%\ASTER`; delete that folder too if you want nothing left. The guide in the ASTER folder explains it all.
+</details>
+
+<details>
+<summary><b>Something does not work. Where do I say it?</b></summary>
+<br>
+
+[Open a report here](https://github.com/aster-browser/aster-releases/issues/new) (a free GitHub account is needed). Reports are public: leave out personal information, passwords and AI keys.
+</details>
 
 ## Why ASTER?
 
@@ -131,6 +169,6 @@ Rust does not make a program invulnerable, and calling Windows still takes code 
 
 ## About this repository
 
-This is where ASTER publishes its updates. You do not need to download anything here if you already have ASTER: it updates itself. The files in [Releases](https://github.com/aster-browser/aster-releases/releases) are used by the updater, which only accepts a version carrying ASTER's own signature.
+This is where ASTER is published. New here: take `ASTER.zip` [above](#install-aster). If you already have ASTER, it updates itself; the other files in [Releases](https://github.com/aster-browser/aster-releases/releases) are for its updater, which only accepts a version carrying ASTER's own signature.
 
 ASTER's source code is not public at this stage. © The author of ASTER, all rights reserved.
