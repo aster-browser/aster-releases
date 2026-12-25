@@ -6,7 +6,7 @@
 
 <p align="center">
   <b>A calm, private web browser for Windows 11.</b><br>
-  Light to download, quick to open, and built so that your AI assistant never looks over your shoulder.
+  Light to download, with an ad blocker built in, and made so that your AI assistant never looks over your shoulder.
 </p>
 
 <p align="center">
@@ -32,7 +32,7 @@
 
 You do not need to know GitHub, and there is nothing to set up.
 
-1. **[Click here to download ASTER](https://github.com/aster-browser/aster-releases/releases/latest/download/ASTER.zip)** (about 4 MB). The file `ASTER.zip` goes to your *Downloads* folder.
+1. **[Click here to download ASTER](https://github.com/aster-browser/aster-releases/releases/latest/download/ASTER.zip)** (about 5 MB). The file `ASTER.zip` goes to your *Downloads* folder.
 2. **Right-click `ASTER.zip`**, choose **Extract All…**, then pick a folder you will keep, such as *Documents*.
 3. **Open the `ASTER` folder** and double-click **`aster`** (or `aster.exe`). That is all.
 
@@ -69,7 +69,8 @@ Browsers have become places where someone else is always in the room: an assista
 - 🔑 **Your AI, your key.** Connect a provider with your own key, or a model running on your own computer. Keys are kept in Windows Credential Manager, never in a file.
 - 📭 **No statistics, no crash reports, no account.** ASTER sends its author nothing about you.
 - 🦀 **Written in Rust.** Tabs, windows, settings, updates and security rules are our own code, in a language designed to rule out whole families of memory bugs. [More below](#under-the-hood).
-- 🪶 **About 11 MB.** ASTER uses the web engine that Windows 11 already keeps up to date, so there is nothing heavy to install.
+- 🛡️ **Ads and trackers blocked from the start.** Built in, nothing to install, with a switch for each site. [What it can and cannot do](#the-ad-blocker).
+- 🪶 **About 13 MB.** ASTER uses the web engine that Windows 11 already keeps up to date, so there is nothing heavy to install.
 - ✨ **Nothing to sell on your New Tab.** A search box, a quiet sky, and your own picture if you prefer.
 
 ## What works today
@@ -82,6 +83,7 @@ Browsers have become places where someone else is always in the room: an assista
 | **ALIA** | A side panel to chat with the AI you chose. Off until you connect one. |
 | **Search** | DuckDuckGo by default. You can change it. |
 | **Full screen video** | With a clear notice and a reliable way out. |
+| **Ad blocker** | Ads, trackers and advertising pop-ups. On by default; the shield beside the address turns it off for one site. |
 | **Tracking prevention** | The engine's balanced protection is always on. |
 | **Careful by default** | Requests for camera, microphone, location and notifications are refused. |
 | **Automatic updates** | Checked at most once a day, signed, tested before they replace the old version, installed when you close ASTER. If a new version keeps crashing at start, the previous one comes back. |
@@ -90,13 +92,31 @@ Browsers have become places where someone else is always in the room: an assista
   <img src="images/settings-light.png" alt="ASTER's settings in the light theme">
 </p>
 
+## The ad blocker
+
+It is ASTER's own, written in Rust, and uses the public lists [EasyList, EasyPrivacy and Liste FR](https://easylist.to/). The browser applies the rules itself: the pages you visit are not sent anywhere to be checked.
+
+On 24 December 2026 we opened 23 well-known news, video game, cooking, weather and classified ad sites, with and without it:
+
+| 23 home pages, one visit each | Without | With | |
+|---|---|---|---|
+| Ad frames on the page | 57 | 3 | −95% |
+| Files loaded | 6,841 | 3,114 | −54% |
+| Servers contacted, added up site by site | 1,041 | 389 | −63% |
+| Time until loaded, middle value | 0.83 s | 0.51 s | −38% |
+
+One evening, one computer, one fast connection, as a new visitor, with cookies accepted on the 15 sites where our test could do it: your figures will differ.
+
+**What it does not do.** No blocker removes every ad. Twitch puts its ads inside the video: expect to see them. On YouTube, ASTER removes the list of ads before the player reads it; we checked this on 6 videos, but none of them happened to show an ad, and YouTube changes often. Articles paid for by a brand, and a site's offers for its own subscriptions, may stay. Some sites ask you to turn the blocker off: click the shield.
+
 ## What is coming
 
 These are plans, not promises: the order can change with what testers tell us, and we give no dates.
 
 **Now**
 
-- 🛡️ **Built-in ad blocker** (being tested). ASTER's own, with public filter lists, an on/off switch and exceptions per site.
+- ⚡ **A faster start and less memory.** [Where we stand](#how-does-it-compare).
+- 🛡️ **A better ad blocker**, site by site, with the pages testers send us.
 - 🔐 **"Continue with Google" and other sign-ins that use a small window.** They may fail today.
 - 🐞 **Whatever our beta testers find.** Their problems come before new features.
 
@@ -134,7 +154,7 @@ ASTER is not a browser extension or a theme on top of another browser. It is a W
 
 | | |
 |---|---|
-| **Rust** | About 29,000 lines, tests included: tabs, windows, addresses, bookmarks, history, ALIA, updates and the rules that decide what a page may do. |
+| **Rust** | About 31,000 lines, tests included: tabs, windows, addresses, bookmarks, history, ALIA, updates and the rules that decide what a page may do. |
 | **TypeScript** | About 5,000 lines for the interface, with no framework. |
 | **[Tauri 2](https://tauri.app/)** | The Rust toolkit that hosts the interface. |
 | **[WebView2](https://developer.microsoft.com/microsoft-edge/webview2/)** | Microsoft's Chromium engine, which displays the pages. Windows keeps it up to date. It is not written in Rust, and it is not ours. |
@@ -156,7 +176,9 @@ Rust does not make a program invulnerable, and calling Windows still takes code 
 | **AI and your pages** | ALIA cannot read them | Gemini in Chrome [shares the current tab by default](https://support.google.com/chrome/answer/16283624). In Edge, Copilot's access to page content is [on by default outside the EU](https://learn.microsoft.com/en-us/deployedge/microsoft-edge-browser-policies/edgeentracopilotpagecontext) for work accounts. Both can be turned off. |
 | **Data sent to the maker** | No statistics, no crash reports | Edge [collects required diagnostic data](https://support.microsoft.com/en-us/edge/learn-more-about-diagnostic-data-collection-in-microsoft-edge). |
 | **Choice of AI** | Your own key or a local model | [Brave does this too](https://brave.com/blog/byom-nightly/), and we think it is the right idea. |
-| **Ad blocking** | Coming, built in | Brave has it today. Chrome [no longer runs the original uBlock Origin](https://adguard.com/en/blog/ublock-origin-disabled-chrome.html). |
+| **Ad blocking** | Built in, on by default | Brave has it too, with years of experience. Chrome [no longer runs the original uBlock Origin](https://adguard.com/en/blog/ublock-origin-disabled-chrome.html). |
+
+**Is it faster?** We measured instead of guessing. Pages are displayed by the same Chromium engine as Edge and Brave. With the ad blocker, the 23 home pages above took 38% less time to load (middle value) than with the same engine without it; Brave blocks ads too. Opening ASTER is slower for now: 0.74 s from the start to a displayed page, against 0.36 s for Edge and 0.39 s for Brave, on the same computer. With ten simple pages open it used 597 MB of memory, against 428 MB and 436 MB. We are working on it.
 
 **Where the others are ahead.** Chrome, Edge, Firefox and Brave are mature. They have downloads, password managers, sync, large extension stores and years of testing by millions of people. ASTER is young and does not. If you need those today, use them; if you like where ASTER is going, help us get there.
 
