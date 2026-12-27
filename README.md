@@ -137,7 +137,7 @@ These are plans, not promises: the order can change with what testers tell us, a
 **Now**
 
 - ⚡ **A faster start and less memory.** [Where we stand](#how-does-it-compare).
-- 🔐 **Sign-in windows** such as "Continue with Google". They were rebuilt in this version; we need your reports, service by service.
+- 🔐 **Sign-in windows.** "Continue with Google" works, tried with a real account. We need your reports for the other services.
 - 🛡️ **A better ad blocker**, site by site, with the pages testers send us.
 - 🐞 **Whatever our beta testers find.** Their problems come before new features.
 
@@ -162,7 +162,7 @@ These are plans, not promises: the order can change with what testers tell us, a
 We would rather tell you now than let you find out:
 
 - No saved passwords, and no sync between computers.
-- Signing in through a small window ("Continue with Google" and others) has not been tried with real accounts by us. Tell us if it fails.
+- Signing in through a small window works with Google. We have not tried the other services with real accounts yet: tell us if one fails.
 - Extensions are experimental and very limited. There is no store.
 - The interface is in English only. [Translations are planned](#what-is-coming).
 - ASTER is not yet signed with a Windows certificate, so Windows shows a warning the first time.
