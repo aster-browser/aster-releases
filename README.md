@@ -32,7 +32,7 @@
 
 You do not need to know GitHub, and there is nothing to set up.
 
-1. **[Click here to download ASTER](https://github.com/aster-browser/aster-releases/releases/latest/download/ASTER.zip)** (about 5 MB). The file `ASTER.zip` goes to your *Downloads* folder.
+1. **[Click here to download ASTER](https://github.com/aster-browser/aster-releases/releases/latest/download/ASTER.zip)** (less than 6 MB). The file `ASTER.zip` goes to your *Downloads* folder.
 2. **Right-click `ASTER.zip`**, choose **Extract All…**, then pick a folder you will keep, such as *Documents*.
 3. **Open the `ASTER` folder** and double-click **`aster`** (or `aster.exe`). That is all.
 
@@ -70,23 +70,44 @@ Browsers have become places where someone else is always in the room: an assista
 - 📭 **No statistics, no crash reports, no account.** ASTER sends its author nothing about you.
 - 🦀 **Written in Rust.** Tabs, windows, settings, updates and security rules are our own code, in a language designed to rule out whole families of memory bugs. [More below](#under-the-hood).
 - 🛡️ **Ads and trackers blocked from the start.** Built in, nothing to install, with a switch for each site. [What it can and cannot do](#the-ad-blocker).
-- 🪶 **About 13 MB.** ASTER uses the web engine that Windows 11 already keeps up to date, so there is nothing heavy to install.
+- 🕶️ **Private windows that say what they do**, and what they cannot hide.
+- 🪶 **About 14 MB.** ASTER uses the web engine that Windows 11 already keeps up to date, so there is nothing heavy to install.
 - ✨ **Nothing to sell on your New Tab.** A search box, a quiet sky, and your own picture if you prefer.
 
 ## What works today
 
 | | |
 |---|---|
-| **Tabs and windows** | Drag tabs to reorder them, to another window, or out into a new one. The page keeps running and is not reloaded. |
-| **Bookmarks and history** | Folders, search, and a history that is deleted after 90 days unless you choose otherwise. |
-| **Looks** | Dark and light themes, accent colours, compact mode, custom New Tab background. |
-| **ALIA** | A side panel to chat with the AI you chose. Off until you connect one. |
+| **Tabs and windows** | Drag tabs to reorder them, to another window, or out into a new one, without reloading the page. Pin them, mute them, reopen the one you closed by mistake. |
+| **Your tabs come back** | ASTER starts with the tabs you had when you closed it. One switch turns this off. |
+| **Quick search** | `Ctrl+Shift+A` finds a tab, a bookmark, a page you visited, or anything ASTER can do. |
+| **Private windows** | `Ctrl+Shift+N`. Pages, searches and cookies are forgotten when you close them. Ads are blocked there too. |
+| **Downloads** | With a list, pause and resume, and your choice of folder. ASTER asks before keeping a kind of file that can harm a computer. |
+| **Bookmarks and history** | Folders, search, a bookmarks bar, and import from Chrome, Edge, Brave, Vivaldi, Opera or a file. History is deleted after 90 days unless you choose otherwise. |
+| **In the page** | Find, print, full screen, and a zoom remembered for each site. |
+| **Camera, microphone, location, notifications** | Asked site by site, and refused until you say yes. You can change your mind in the settings. |
+| **Links to other programs** | Mail or a meeting program opens only after a question. |
+| **Looks** | Dark and light themes, six accent colours, four New Tab scenes, a clock, compact mode, or your own picture. |
+| **ALIA** | A side panel to chat with the AI you chose. Off until you connect one, and never in a private window. |
 | **Search** | DuckDuckGo by default. You can change it. |
-| **Full screen video** | With a clear notice and a reliable way out. |
 | **Ad blocker** | Ads, trackers and advertising pop-ups. On by default; the shield beside the address turns it off for one site. |
 | **Tracking prevention** | The engine's balanced protection is always on. |
-| **Careful by default** | Requests for camera, microphone, location and notifications are refused. |
 | **Automatic updates** | Checked at most once a day, signed, tested before they replace the old version, installed when you close ASTER. If a new version keeps crashing at start, the previous one comes back. |
+
+<p align="center">
+  <img src="images/quick-search.png" alt="Quick search open over the New Tab page, with the Aurora scene">
+</p>
+
+<table>
+  <tr>
+    <td width="50%"><img src="images/new-tab-dusk.png" alt="The New Tab page with the Dusk scene and the amber accent"></td>
+    <td width="50%"><img src="images/private-window.png" alt="A private window, which explains what it forgets and what it does not hide"></td>
+  </tr>
+  <tr>
+    <td align="center">The Dusk scene</td>
+    <td align="center">A private window</td>
+  </tr>
+</table>
 
 <p align="center">
   <img src="images/settings-light.png" alt="ASTER's settings in the light theme">
@@ -116,22 +137,14 @@ These are plans, not promises: the order can change with what testers tell us, a
 **Now**
 
 - ⚡ **A faster start and less memory.** [Where we stand](#how-does-it-compare).
+- 🔐 **Sign-in windows** such as "Continue with Google". They were rebuilt in this version; we need your reports, service by service.
 - 🛡️ **A better ad blocker**, site by site, with the pages testers send us.
-- 🔐 **"Continue with Google" and other sign-ins that use a small window.** They may fail today.
 - 🐞 **Whatever our beta testers find.** Their problems come before new features.
-
-**Next**
-
-- 📥 **Downloads**, with a question before anything is saved.
-- 🎥 **Camera, microphone, location and notifications**, asked site by site. Refused until you say yes.
-- 🔗 **Links that open another program** (mail, Zoom, Teams), with a question that names the program.
-- 🗂️ **Your tabs back** when you start ASTER again.
-- 🔎 **ASTER's own find in page, zoom and print.**
 
 **Later**
 
 - 🗝️ **Saved passwords**, in a vault kept apart from web pages.
-- 🕶️ **Private windows and separate profiles.**
+- 👥 **Separate profiles.**
 - ✍️ **A signed installer**, so that Windows knows who made ASTER.
 - ♿ **A full accessibility review**: screen reader, contrast, high contrast mode.
 
@@ -139,11 +152,8 @@ These are plans, not promises: the order can change with what testers tell us, a
 
 We would rather tell you now than let you find out:
 
-- No downloads: ASTER blocks them all and says so.
-- No camera or microphone, so no video calls.
-- No saved passwords, bookmark import, private windows or sync.
-- Open tabs do not come back the next time you start ASTER.
-- Links that open another program (Zoom, Teams, mail) are blocked.
+- No saved passwords, and no sync between computers.
+- Signing in through a small window ("Continue with Google" and others) has not been tried with real accounts by us. Tell us if it fails.
 - Extensions are experimental and very limited. There is no store.
 - The interface is in English only.
 - ASTER is not yet signed with a Windows certificate, so Windows shows a warning the first time.
@@ -154,8 +164,8 @@ ASTER is not a browser extension or a theme on top of another browser. It is a W
 
 | | |
 |---|---|
-| **Rust** | About 31,000 lines, tests included: tabs, windows, addresses, bookmarks, history, ALIA, updates and the rules that decide what a page may do. |
-| **TypeScript** | About 5,000 lines for the interface, with no framework. |
+| **Rust** | About 37,000 lines, tests included: tabs, windows, addresses, bookmarks, history, ALIA, updates and the rules that decide what a page may do. |
+| **TypeScript** | About 6,500 lines for the interface, with no framework. |
 | **[Tauri 2](https://tauri.app/)** | The Rust toolkit that hosts the interface. |
 | **[WebView2](https://developer.microsoft.com/microsoft-edge/webview2/)** | Microsoft's Chromium engine, which displays the pages. Windows keeps it up to date. It is not written in Rust, and it is not ours. |
 
@@ -163,7 +173,7 @@ ASTER is not a browser extension or a theme on top of another browser. It is a W
 
 - **Two separate worlds.** The interface and the web pages run in different browser processes, with different data folders. A page has no channel to the interface, to ALIA or to your keys.
 - **A closed list.** The interface can ask the Rust side for a fixed set of commands and nothing else. A test fails if that list changes by accident.
-- **Refused by default.** Permissions, unknown links and pages with an invalid certificate are stopped by rules written in Rust, not by a setting in a page.
+- **Refused until you agree.** Permissions and links to other programs go through rules written in Rust and a question in ASTER's own interface. Pages with an invalid certificate are stopped.
 - **Checked before it starts.** ASTER looks for settings on the computer that would weaken the web engine, such as remote control of the browser. It ignores them, or refuses to start its web engine.
 - **Tested for real.** Beyond several hundred automatic tests, we drive the real web engine: crashes, redirections, bad certificates, full screen, tabs moved between windows.
 
@@ -178,15 +188,15 @@ Rust does not make a program invulnerable, and calling Windows still takes code 
 | **Choice of AI** | Your own key or a local model | [Brave does this too](https://brave.com/blog/byom-nightly/), and we think it is the right idea. |
 | **Ad blocking** | Built in, on by default | Brave has it too, with years of experience. Chrome [no longer runs the original uBlock Origin](https://adguard.com/en/blog/ublock-origin-disabled-chrome.html). |
 
-**Is it faster?** We measured instead of guessing. Pages are displayed by the same Chromium engine as Edge and Brave. With the ad blocker, the 23 home pages above took 38% less time to load (middle value) than with the same engine without it; Brave blocks ads too. Opening ASTER is slower for now: 0.74 s from the start to a displayed page, against 0.36 s for Edge and 0.39 s for Brave, on the same computer. With ten simple pages open it used 597 MB of memory, against 428 MB and 436 MB. We are working on it.
+**Is it faster?** We measured instead of guessing. Pages are displayed by the same Chromium engine as Edge and Brave. With the ad blocker, the 23 home pages above took 38% less time to load (middle value) than with the same engine without it; Brave blocks ads too. Opening ASTER is still slower: 0.52 s from the start to a displayed page (0.74 s in the first betas), against 0.35 s for Edge and 0.38 s for Brave, on the same computer. With ten simple pages open it used 589 MB of memory, against 431 MB and 437 MB. We are working on it.
 
-**Where the others are ahead.** Chrome, Edge, Firefox and Brave are mature. They have downloads, password managers, sync, large extension stores and years of testing by millions of people. ASTER is young and does not. If you need those today, use them; if you like where ASTER is going, help us get there.
+**Where the others are ahead.** Chrome, Edge, Firefox and Brave are mature. They have password managers, sync, large extension stores and years of testing by millions of people. ASTER is young and does not. If you need those today, use them; if you like where ASTER is going, help us get there.
 
 ## Good to know
 
 - **Requirements:** Windows 11 (64-bit) and Microsoft Edge WebView2, which is already on almost every Windows 11 computer.
 - **The engine is Microsoft's.** Pages are displayed by WebView2, based on Chromium. Its SmartScreen protection may check addresses with Microsoft, and Windows may send Microsoft crash reports about it, depending on your Windows settings.
-- **Your data stays on your computer**, in `%LOCALAPPDATA%\ASTER`. It is not encrypted: someone using your Windows session could read it.
+- **Your data stays on your computer**, in `%LOCALAPPDATA%\ASTER`, including the list of tabs to open again. It is not encrypted: someone using your Windows session could read it.
 - **What you write to ALIA** goes to the AI provider you chose, under its own terms. With a local model, it stays on your computer.
 
 ## About this repository
