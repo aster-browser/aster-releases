@@ -141,8 +141,17 @@ These are plans, not promises: the order can change with what testers tell us, a
 - 🛡️ **A better ad blocker**, site by site, with the pages testers send us.
 - 🐞 **Whatever our beta testers find.** Their problems come before new features.
 
+**Next**
+
+- 🌍 **ASTER in your language.** Five translations of the interface, among the most spoken languages in the world: Mandarin Chinese, Hindi, Spanish, Arabic and French, besides English. Arabic also means a layout that reads from right to left.
+- 📑 **Tab groups and vertical tabs**, for those who keep thirty pages open.
+- 📖 **A reading view**: the article, a comfortable font, and nothing else.
+- 🖼️ **Picture in picture**: a video stays in a corner while you do something else.
+
 **Later**
 
+- 💾 **Your ASTER in one file.** Save your bookmarks and settings to a protected file, and open it on another computer. No account and no server.
+- ⌨️ **Your own keyboard shortcuts.**
 - 🗝️ **Saved passwords**, in a vault kept apart from web pages.
 - 👥 **Separate profiles.**
 - ✍️ **A signed installer**, so that Windows knows who made ASTER.
@@ -155,7 +164,7 @@ We would rather tell you now than let you find out:
 - No saved passwords, and no sync between computers.
 - Signing in through a small window ("Continue with Google" and others) has not been tried with real accounts by us. Tell us if it fails.
 - Extensions are experimental and very limited. There is no store.
-- The interface is in English only.
+- The interface is in English only. [Translations are planned](#what-is-coming).
 - ASTER is not yet signed with a Windows certificate, so Windows shows a warning the first time.
 
 ## Under the hood
